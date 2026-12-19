@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#D94D83">
+<title>Avatar World MOD | Android & iOS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+ --pink:#D94D83;--deep:#C83D73;--secondary:#E779A3;--light:#F8DCE8;
+ --very-light:#FFF2F7;--pale:#FFF9FC;--card:#FFF5F8;--white:#fff;
+ --ink:#17202D;--muted:#858585;--border:#E9E3E6;
+ --shadow:0 12px 34px rgba(35,20,28,.07);--radius:18px;--max:1120px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;background:#fff;color:var(--ink);font-family:Inter,Arial,sans-serif;line-height:1.65}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+img{display:block;max-width:100%}
+.container{width:min(var(--max),calc(100% - 40px));margin-inline:auto}
+.site-header{height:76px;background:#fff;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:50}
+.header-inner{height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:11px;font-size:19px;font-weight:800;letter-spacing:-.5px}
+.brand-mark{width:38px;height:38px;display:block;object-fit:cover;border-radius:10px}
+.nav{display:flex;align-items:center;gap:25px;font-size:13px;font-weight:600;color:#50545c}
+.nav a:hover,.footer a:hover{color:var(--pink)}
+.menu-toggle{display:none;border:1px solid var(--border);background:#fff;border-radius:10px;width:42px;height:42px;font-size:22px;color:var(--ink)}
+.mobile-nav{display:none}
+.section{padding:82px 0}
+.section-label{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--pink);font-weight:800;margin:0 0 12px}
+h1,h2,h3,p{margin-top:0}
+h1{font-size:clamp(34px,5vw,56px);line-height:1.12;letter-spacing:-2px;margin-bottom:20px}
+h2{font-size:clamp(27px,3.3vw,38px);line-height:1.2;letter-spacing:-1.1px;margin-bottom:14px}
+h3{font-size:18px;line-height:1.35;margin-bottom:8px}
+.lead{color:var(--muted);font-size:16px;line-height:1.8;max-width:700px}
+.hero{padding:62px 0 48px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:54px}
+.version-pill{display:inline-flex;align-items:center;gap:8px;border:1px solid #efbfd2;background:#fffafd;color:var(--deep);border-radius:99px;padding:7px 12px;font-size:12px;font-weight:700;margin-bottom:20px}
+.hero-copy .lead{max-width:560px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin:25px 0 18px}
+.btn{min-height:49px;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 20px;border-radius:10px;font-size:14px;font-weight:700;border:1px solid transparent;transition:.2s}
+.btn-primary{background:var(--pink);color:#fff;box-shadow:0 7px 18px rgba(217,77,131,.18)}
+.btn-primary:hover{background:var(--deep);transform:translateY(-1px)}
+.btn-secondary{background:#fff;border-color:var(--border);color:var(--ink)}
+.btn-secondary:hover{border-color:var(--pink);color:var(--deep)}
+.platform-notes{display:flex;gap:20px;flex-wrap:wrap;color:#666;font-size:12px;font-weight:600}
+.platform-notes span:before{content:"✓";color:var(--pink);font-weight:900;margin-right:7px}
+.hero-art{position:relative;min-height:390px;display:grid;place-items:center;background:radial-gradient(ellipse at center,#FFF2F7 0%,#fff 69%);border-radius:28px}
+.hero-art img{width:100%;max-height:390px;object-fit:contain}.hero-art .hero-main-image{border-radius:20px;cursor:zoom-in}
+.art-placeholder{width:100%;height:330px;display:grid;place-items:center;text-align:center;color:#b66b8b;background:linear-gradient(135deg,#fff5f9,#fce4ee);border:1px dashed #e8b5ca;border-radius:22px;padding:25px}
+.floating-card{position:absolute;left:10px;bottom:20px;background:#fff;border:1px solid var(--border);border-radius:13px;padding:13px 16px;box-shadow:var(--shadow);font-size:12px}
+.floating-card strong{display:block;font-size:13px;margin-bottom:3px}
+.floating-card span{color:var(--muted)}
+.quick-features{padding:24px 0 58px}
+.quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.quick-item{display:flex;gap:14px;align-items:flex-start;padding:18px 16px;border:1px solid var(--border);border-radius:14px}
+.icon-box{flex:0 0 42px;width:42px;height:42px;display:grid;place-items:center;background:var(--very-light);border-radius:12px;color:var(--pink);font-size:20px;font-weight:700}
+.quick-item h3{font-size:14px;margin:1px 0 5px}
+.quick-item p{font-size:12px;color:var(--muted);margin:0}
+.features-section{padding-top:70px}
+.section-head{margin-bottom:30px}
+.section-head .lead{margin-bottom:0}
+.feature-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.feature-card{padding:22px 19px;border:1px solid var(--border);border-radius:15px;background:#fff;transition:.2s}
+.feature-card:hover{border-color:#eab3c9;box-shadow:var(--shadow);transform:translateY(-2px)}
+.feature-card .icon-box{margin-bottom:16px}
+.feature-card h3{font-size:16px}
+.feature-card p{font-size:13px;color:var(--muted);margin:0}
+.category-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:30px}
+.category-card{cursor:zoom-in}
+.category-card img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:13px;background:var(--card)}
+.category-card .image-placeholder{aspect-ratio:16/10;border-radius:13px;background:var(--very-light);display:grid;place-items:center;color:#b66b8b;border:1px dashed #e8b5ca}
+.category-caption{display:flex;align-items:center;justify-content:space-between;margin-top:10px;font-size:14px;font-weight:700}
+.category-caption span:last-child{color:var(--pink);font-size:18px}
+.soft-section{background:var(--pale)}
+.platform-layout{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:start}
+.check-list{list-style:none;padding:0;margin:24px 0 0;color:#62656d;font-size:14px}
+.check-list li{margin:11px 0}
+.check-list li:before{content:"✓";color:var(--pink);font-weight:900;margin-right:10px}
+.device-card,.version-card{background:#fff;border:1px solid var(--border);border-radius:18px;padding:26px;box-shadow:0 5px 22px rgba(35,20,28,.035)}
+.device-card .section-label{margin-bottom:8px}
+.device-options{display:grid;gap:12px;margin-top:22px}
+.device-option{display:flex;align-items:center;gap:13px;padding:16px;border:1px solid var(--border);border-radius:13px;cursor:pointer;transition:.2s}
+.device-option.selected{border:2px solid var(--pink);background:#fff9fc;padding:15px}
+.radio-dot{width:19px;height:19px;border:1.5px solid #c9c3c6;border-radius:50%;display:grid;place-items:center}
+.selected .radio-dot{border-color:var(--pink)}
+.selected .radio-dot:after{content:"";width:9px;height:9px;border-radius:50%;background:var(--pink)}
+.device-icon{font-size:23px;color:var(--pink)}
+.device-option strong{display:block;font-size:14px}
+.device-option small{color:var(--muted);font-size:12px}
+.selected-platform{font-size:13px;color:var(--muted);margin:17px 0 0}
+.version-wrap{padding-top:0}
+.version-top{display:flex;gap:13px;align-items:center;margin-bottom:18px}
+.status{font-size:11px;color:var(--deep);background:var(--very-light);padding:5px 9px;border-radius:99px;font-weight:700}
+.version-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:18px}
+.version-table td{padding:12px 3px;border-bottom:1px solid var(--border)}
+.version-table td:first-child{color:var(--muted)}
+.version-table td:last-child{text-align:right;font-weight:700}
+.note{font-size:12px;color:var(--muted);margin:14px 0 0}
+.update-rows{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:25px 0}
+.update-row{border:1px solid var(--border);border-radius:13px;padding:17px}
+.update-row strong{display:block;font-size:13px;margin-bottom:4px}
+.update-row span{font-size:12px;color:var(--muted)}
+.text-link{color:var(--deep);text-decoration:underline;text-underline-offset:4px;font-size:13px;font-weight:700}
+.mod-box{background:var(--very-light);border-radius:18px;padding:34px}
+.mod-box p{color:#666;max-width:760px}
+.mod-box .btn{background:#fff;border-color:#e9b5ca;color:var(--deep);margin-top:8px}
+.gallery-section{overflow:hidden}
+.gallery-shell{position:relative;margin-top:28px}
+.gallery-frame{position:relative;overflow:hidden;border-radius:18px;background:#f6edf1;aspect-ratio:16/8.2}
+.gallery-track{display:flex;height:100%;transition:transform .45s ease}
+.gallery-slide{flex:0 0 100%;height:100%;cursor:zoom-in}
+.gallery-slide img{width:100%;height:100%;object-fit:cover}
+.gallery-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:43px;height:43px;border:0;border-radius:50%;background:rgba(20,20,24,.58);color:#fff;font-size:25px;display:grid;place-items:center}
+.gallery-arrow:hover{background:rgba(20,20,24,.82)}
+.gallery-arrow.prev{left:15px}.gallery-arrow.next{right:15px}
+.gallery-dots{display:flex;justify-content:center;gap:8px;margin-top:17px}
+.gallery-dot{width:7px;height:7px;border:0;border-radius:20px;background:#e4cbd5;padding:0;transition:.2s}
+.gallery-dot.active{width:23px;background:var(--pink)}
+.faq-list{display:grid;gap:10px;margin-top:28px}
+.faq-item{border:1px solid var(--border);border-radius:13px;overflow:hidden}
+.faq-question{width:100%;background:#fff;border:0;padding:17px 19px;display:flex;align-items:center;justify-content:space-between;text-align:left;color:var(--ink);font-size:14px;font-weight:700}
+.faq-question:hover{color:var(--deep)}
+.faq-chevron{color:var(--pink);font-size:17px;transition:transform .2s}
+.faq-answer{display:grid;grid-template-rows:0fr;transition:grid-template-rows .25s ease}
+.faq-answer>div{overflow:hidden}
+.faq-answer p{padding:0 19px 17px;margin:0;color:var(--muted);font-size:13px;line-height:1.8}
+.faq-item.open .faq-answer{grid-template-rows:1fr}
+.faq-item.open .faq-chevron{transform:rotate(180deg)}
+.faq-more{display:inline-block;margin-top:22px}
+.cta-banner{background:var(--pink);border-radius:20px;padding:43px 48px;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:30px}
+.cta-banner .section-label{color:#ffe2ed}
+.cta-banner h2{margin-bottom:10px}
+.cta-banner p{margin:0;color:#ffedf4;font-size:14px}
+.cta-banner .btn{background:#fff;color:var(--deep);white-space:nowrap}
+.footer{border-top:1px solid var(--border);padding:52px 0 22px}
+.footer-grid{display:grid;grid-template-columns:1.5fr repeat(3,1fr);gap:38px}
+.footer-brand p{max-width:240px;color:var(--muted);font-size:12px;margin-top:15px}
+.footer-col h4{font-size:11px;letter-spacing:1px;margin:3px 0 15px}
+.footer-col a{display:block;color:#777;font-size:12px;margin:9px 0}
+.footer-bottom{border-top:1px solid var(--border);margin-top:38px;padding-top:19px;display:flex;justify-content:space-between;gap:20px;color:var(--muted);font-size:11px}
+.legal{display:flex;gap:17px;flex-wrap:wrap}
+.lightbox{position:fixed;inset:0;background:rgba(12,10,13,.93);z-index:100;display:none;align-items:center;justify-content:center;padding:55px 65px}
+.lightbox.open{display:flex;animation:fadeIn .18s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.lightbox img{max-width:100%;max-height:100%;object-fit:contain;transform-origin:center;transition:transform .12s ease;touch-action:pan-x pan-y}
+.lightbox-close,.lightbox-arrow,.zoom-controls button{border:0;color:#fff;background:rgba(255,255,255,.16);border-radius:50%;display:grid;place-items:center}
+.lightbox-close{position:absolute;right:22px;top:20px;width:43px;height:43px;font-size:25px}
+.lightbox-arrow{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;font-size:25px}
+.lightbox-arrow.prev{left:18px}.lightbox-arrow.next{right:18px}
+.zoom-controls{position:absolute;bottom:18px;display:flex;gap:10px}
+.zoom-controls button{width:39px;height:39px;font-size:20px}
+@media(max-width:850px){
+ .nav{gap:14px;font-size:12px}.hero-grid{gap:25px}.feature-grid{grid-template-columns:repeat(2,1fr)}
+ .platform-layout{gap:25px}.footer-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:650px){
+ .container{width:min(100% - 32px,var(--max))}
+ .site-header{height:64px}.brand{font-size:17px}.brand-mark{width:35px;height:35px}
+ .nav{display:none}.menu-toggle{display:block}
+ .mobile-nav{position:absolute;top:64px;left:0;right:0;background:#fff;border-bottom:1px solid var(--border);padding:8px 20px 16px;box-shadow:var(--shadow)}
+ .mobile-nav.open{display:grid}.mobile-nav a{padding:10px 2px;font-size:14px;font-weight:600;border-bottom:1px solid #f3edf0}
+ .section{padding:60px 0}.hero{padding:42px 0 28px}
+ .hero-grid{grid-template-columns:1fr;gap:25px}.hero-art{min-height:270px}.hero-art img{max-height:280px}
+ .art-placeholder{height:260px}.hero-copy .lead{font-size:14px}
+ h1{font-size:36px;letter-spacing:-1.5px}h2{font-size:29px}
+ .actions{display:grid}.btn{width:100%}.platform-notes{gap:10px;display:grid}
+ .quick-features{padding:15px 0 40px}.quick-grid{grid-template-columns:1fr;gap:10px}
+ .quick-item{padding:14px}
+ .feature-grid{grid-template-columns:1fr}.feature-card{padding:19px}
+ .category-grid{gap:15px}.category-caption{font-size:12px}
+ .platform-layout{grid-template-columns:1fr;gap:25px}
+ .device-card,.version-card{padding:21px}
+ .update-rows{grid-template-columns:1fr}
+ .gallery-frame{aspect-ratio:4/3;border-radius:14px}
+ .gallery-arrow{width:36px;height:36px;font-size:21px}.gallery-arrow.prev{left:9px}.gallery-arrow.next{right:9px}
+ .mod-box{padding:25px 21px}
+ .cta-banner{padding:30px 23px;display:block}.cta-banner .btn{margin-top:22px}
+ .footer-grid{grid-template-columns:1fr 1fr;gap:28px 18px}.footer-brand{grid-column:1/-1}
+ .footer-bottom{display:block}.legal{margin-top:12px;gap:12px}
+ .lightbox{padding:55px 12px}.lightbox-arrow.prev{left:5px}.lightbox-arrow.next{right:5px}
+}
+@media(max-width:380px){.category-grid{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr 1fr}}
+
+.download-flow{position:fixed;inset:0;z-index:120;background:rgba(15,13,15,.46);display:none;align-items:center;justify-content:center;padding:14px}
+.download-flow.open{display:flex}
+.download-panel{width:min(760px,100%);min-height:390px;max-height:92vh;overflow-y:auto;background:#fffdfb;border:1px solid #eee8e5;border-radius:18px;box-shadow:0 25px 80px rgba(0,0,0,.2);color:#17202d}.download-header{height:78px;border-bottom:1px solid #e9e5e2;display:flex;align-items:center;justify-content:space-between;padding:0 18px}
+.download-brand{display:flex;align-items:center;gap:13px}.download-brand img{width:54px;height:54px;object-fit:cover;border-radius:13px}
+.download-brand strong{display:block;font-size:16px}.download-brand small{display:block;color:#666;font-size:12px;margin-top:2px}
+.flow-close{width:48px;height:48px;border:1px solid #e5e1df;border-radius:50%;background:transparent;color:#5e6064;font-size:27px;font-weight:300}
+.flow-content{text-align:center;padding:48px 24px 36px}
+.flow-content h2{font-size:clamp(27px,4vw,36px);letter-spacing:-1px;margin:0 0 8px}
+.flow-content>p{color:#777;font-size:15px;margin:0 0 27px}
+.flow-device-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:26px}
+.flow-device{min-height:137px;position:relative;display:flex;align-items:flex-start;gap:15px;text-align:left;padding:16px 14px;border:1px solid #dedbd8;border-radius:22px;background:var(--pink);border-color:var(--pink);color:#fff}
+.flow-device:hover{background:var(--deep);border-color:var(--deep);box-shadow:0 8px 20px rgba(217,77,131,.18)}
+.flow-device-icon{width:56px;height:56px;flex:0 0 56px;border-radius:17px;display:grid;place-items:center;font-size:25px}
+.android-icon{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.28)}
+.ios-icon{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.28)}
+.flow-device-copy{padding-top:5px}.flow-device-copy strong{display:block;font-size:16px;margin-bottom:4px}.flow-device-copy small{font-size:12px;color:rgba(255,255,255,.88);white-space:nowrap}
+.flow-arrow{position:absolute;right:19px;bottom:15px;font-size:25px;color:#fff}
+.flow-state{padding-top:38px}
+.flow-device-large{width:100px;height:100px;margin:0 auto 20px;position:relative;border-radius:28px;border:1px solid #efb8cf;background:var(--very-light);color:var(--pink);display:grid;place-items:center;font-size:42px}
+.mini-spinner{position:absolute;width:34px;height:34px;border-radius:50%;right:-5px;bottom:-5px;background:#182333;border:3px solid white}
+.mini-spinner:after{content:"";position:absolute;inset:7px;border:2px solid transparent;border-top-color:white;border-left-color:white;border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ready-check{position:absolute;right:-7px;bottom:-5px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--pink);color:white;border:3px solid white;font-size:16px}
+.flow-content .progress-track{height:8px;width:min(420px,90%);background:#eceff1;border-radius:20px;margin:0 auto 15px;overflow:hidden}
+.progress-track span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--secondary));border-radius:20px;transition:width .12s linear}
+.change-device{border:0;background:transparent;color:#707070;font-size:14px;padding:7px 12px}
+.verify-button{display:flex;align-items:center;justify-content:space-between;gap:20px;width:100%;max-width:600px;margin:22px auto 8px;padding:18px 28px;border-radius:6px;background:var(--pink);color:white;font-size:16px;font-weight:800;box-shadow:0 10px 22px rgba(201,78,0,.17)}
+.verify-button:hover{background:var(--deep)}.verify-button span{font-size:24px;font-weight:400}
+.sponsored-note{display:block;color:#777;font-size:12px;margin:8px 0 12px}
+@media(max-width:600px){.download-panel{min-height:0;border-radius:15px}.download-header{height:68px;padding:0 12px}.download-brand img{width:46px;height:46px}.flow-content{padding:40px 16px 27px}.flow-device-grid{grid-template-columns:1fr;gap:10px}.flow-device{min-height:105px}.flow-device-copy small{white-space:normal}.flow-state{padding-top:34px}.flow-content h2{font-size:27px}.verify-button{padding:17px 20px}}
+
+
+.locker-state{padding:32px 28px 27px}
+.locker-heart{width:76px;height:76px;margin:0 auto 12px;border-radius:23px;display:grid;place-items:center;background:linear-gradient(145deg,#FFE5EF,#F8BBD0);box-shadow:0 10px 26px rgba(217,77,131,.28),inset 0 1px 0 rgba(255,255,255,.9)}.locker-heart svg{width:43px;height:43px;filter:drop-shadow(0 3px 4px rgba(217,77,131,.2))}
+.locker-eyebrow{font-size:10px!important;letter-spacing:1.5px;font-weight:800;color:#D94D83!important;margin:0 0 7px!important}
+.locker-state h2{margin-bottom:8px}
+.locker-intro{font-size:13px!important;max-width:520px;margin:0 auto 18px!important;color:#777}
+.tutorial-video{width:min(100%,560px);margin:0 auto 19px;aspect-ratio:16/9;background:#FCE4EC;border:1px solid #F3B8CD;border-radius:14px;overflow:hidden}
+.tutorial-video iframe{width:100%;height:100%;border:0;display:block}
+.video-placeholder{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:18px;color:#A83C6C}
+.video-placeholder span{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#D94D83;color:white;font-size:20px;padding-left:3px}
+.video-placeholder strong{font-size:13px}
+.video-placeholder small{font-size:11px;color:#96677b}
+.youtube-thumb{position:relative;width:100%;height:100%;padding:0;border:0;background:#f8dce8;display:block;cursor:pointer;overflow:hidden}
+.youtube-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.youtube-thumb:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(35,12,25,.35),rgba(35,12,25,.04))}
+.youtube-play{position:absolute;z-index:1;left:50%;top:50%;transform:translate(-50%,-50%);width:66px;height:46px;border-radius:13px;background:#e62117;color:#fff;display:grid;place-items:center;font-size:25px;padding-left:4px;box-shadow:0 4px 15px rgba(0,0,0,.25)}
+.youtube-thumb-label{position:absolute;z-index:1;left:12px;bottom:10px;color:#fff;font-size:12px;font-weight:700;text-shadow:0 1px 4px #000}
+.tutorial-video iframe{background:#fce4ec}
+.locker-offer-area{width:min(100%,560px);margin:0 auto 14px;display:flex;align-items:center;gap:13px;text-align:left;background:#FFF2F7;border:1px solid #F3C4D6;border-radius:13px;padding:12px 15px}
+.locker-lock-icon{width:39px;height:39px;flex:0 0 39px;border-radius:12px;background:#F8BBD0;color:#D94D83;display:grid;place-items:center;font-size:26px}
+.locker-offer-copy strong{display:block;font-size:13px;color:#17202D}
+.locker-offer-copy small{display:block;font-size:11px;color:#858585;margin-top:2px}
+.locker-action{width:min(100%,560px);min-height:54px;margin:0 auto 8px;border:0;border-radius:9px;background:#D94D83;color:#fff;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;font-size:15px;font-weight:800;box-shadow:0 8px 20px rgba(217,77,131,.2)}
+.locker-action:hover{background:#C83D73}
+.locker-provider-mount{width:100%;min-height:150px;padding:12px;border:1px solid #F3C4D6;border-radius:12px;background:#fff;overflow:visible}.locker-provider-mount p{margin:0;color:#987184;font-size:12px;line-height:1.6}
+.locker-action span{font-size:23px;font-weight:400}
+.locker-disclaimer{display:block;max-width:520px;margin:5px auto 8px;color:#858585;font-size:10px;line-height:1.5}
+@media(max-width:600px){.locker-state{padding:28px 15px 22px}.locker-heart{width:58px;height:58px;font-size:41px}.locker-intro{font-size:12px!important}.locker-action{font-size:14px}}
+
+
+.locker-tutorial-row{width:min(100%,620px);margin:0 auto 16px;display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:20px;align-items:center;text-align:left}
+.locker-tutorial-row .tutorial-video{width:100%;margin:0;aspect-ratio:16/9;border:2px solid #F1B8CE;border-radius:15px;background:#FCE4EC;box-shadow:0 5px 18px rgba(217,77,131,.14)}
+.locker-side-lock{display:flex;align-items:center;justify-content:center;font-size:74px;line-height:1;filter:drop-shadow(0 5px 6px rgba(0,0,0,.12))}
+.locker-offers-box{width:min(100%,620px);margin:0 auto 10px;padding:16px;border:1px solid #F1B8CE;border-radius:15px;background:linear-gradient(145deg,#FFF0F6,#FCE0EB);text-align:left;box-shadow:0 8px 22px rgba(217,77,131,.09)}
+.locker-offers-heading{margin:0 0 10px;font-size:15px;font-weight:800;color:#A83268}
+.locker-offers-box .locker-provider-mount{width:100%;min-height:200px;padding:8px;border:1px solid #F3C4D6;border-radius:12px;background:#FFF8FB;overflow:visible}
+.locker-provider-mount iframe{display:block;width:100%;height:520px;border:0;border-radius:12px;background:#fff}
+.locker-offers-box .locker-disclaimer{margin:8px 0 0;text-align:center}
+@media(max-width:600px){.locker-tutorial-row{grid-template-columns:minmax(0,1fr) 54px;gap:10px}.locker-side-lock{font-size:44px}.locker-offers-box{padding:10px}.locker-provider-mount iframe{height:600px}}
+
+
+.ios-locker-note{display:block;color:#9b5574;background:#FFF2F7;border:1px solid #F3C4D6;border-radius:10px;padding:11px 14px;font-size:12px;max-width:560px;margin:12px auto}
+
+
+/* Dedicated iOS content-locker page */
+.ios-locker-page{position:fixed;inset:0;z-index:10050;overflow-y:auto;background:#fffafd;color:#202633}
+.ios-locker-page[hidden]{display:none!important}
+.ios-locker-page-header{height:88px;padding:12px 22px;display:flex;align-items:center;justify-content:space-between;background:#fff;border-bottom:1px solid #f0e3e9}
+.ios-locker-page-brand{display:flex;align-items:center;gap:13px}
+.ios-locker-page-brand img{width:58px;height:58px;border-radius:15px;object-fit:cover}
+.ios-locker-page-brand strong,.ios-locker-page-brand small{display:block}
+.ios-locker-page-brand strong{font-size:20px}
+.ios-locker-page-brand small{margin-top:4px;color:#85808a;font-size:13px}
+.ios-locker-page-close{width:48px;height:48px;border:1px solid #eadfe4;border-radius:50%;background:#fff;font-size:29px;color:#666;cursor:pointer}
+.ios-locker-page-main{max-width:850px;margin:0 auto;padding:42px 20px}
+.ios-locker-page-card{padding:30px 24px 34px;border:1px solid #f1d5e1;border-radius:20px;background:#fff;box-shadow:0 12px 40px rgba(160,80,115,.08);text-align:center}
+.ios-locker-page-heart{width:76px;height:76px;margin:0 auto 12px;display:grid;place-items:center;border-radius:23px;background:linear-gradient(145deg,#FFE5EF,#F8BBD0);box-shadow:0 10px 26px rgba(217,77,131,.28),inset 0 1px 0 rgba(255,255,255,.9)}.ios-locker-page-heart svg{width:43px;height:43px;filter:drop-shadow(0 3px 4px rgba(217,77,131,.2))}
+.ios-locker-page-eyebrow{font-size:11px;font-weight:800;letter-spacing:1.5px;color:#d94d83}
+.ios-locker-page-card h1{margin:10px 0;font-size:clamp(24px,4vw,34px)}
+.ios-locker-page-intro{margin:0 auto 24px;max-width:540px;color:#777;font-size:14px;line-height:1.6}
+.ios-locker-provider-mount{min-height:140px;padding:18px;border:1px solid #f0d4e0;border-radius:15px;background:#fff8fb}
+.ios-locker-provider-mount p{color:#987184;font-size:13px}
+
+/* Screenshot-style locker layout: tutorial above, offers underneath. */
+.ios-locker-tutorial-row{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:22px;align-items:center;margin:0 0 24px;text-align:left}
+.ios-locker-tutorial{width:100%;aspect-ratio:16/9;overflow:hidden;border:2px solid #F1B8CE;border-radius:15px;background:#FCE4EC;box-shadow:0 5px 18px rgba(217,77,131,.14)}
+.ios-locker-tutorial iframe{display:block;width:100%;height:100%;border:0}
+.ios-locker-side-lock{display:flex;align-items:center;justify-content:center;font-size:82px;line-height:1;filter:drop-shadow(0 5px 6px rgba(0,0,0,.12))}
+.ios-locker-offers-heading{margin:0 0 10px;text-align:left;font-size:17px;font-weight:800;color:#202633}
+.ios-locker-provider-mount{width:100%;min-height:180px;padding:16px;border:1px solid #F1B8CE;border-radius:15px;background:linear-gradient(145deg,#FFF0F6,#FCE0EB);text-align:left;overflow:visible;box-shadow:0 8px 22px rgba(217,77,131,.08)}
+.ios-locker-provider-mount iframe{max-width:100%;background:#FFF8FB;border-radius:12px}
+@media(max-width:600px){.ios-locker-tutorial-row{grid-template-columns:minmax(0,1fr) 64px;gap:10px;margin-bottom:18px}.ios-locker-side-lock{font-size:48px}.ios-locker-provider-mount{padding:10px;min-height:160px}}
+@media(max-width:600px){.ios-locker-page-header{height:76px;padding:10px 14px}.ios-locker-page-brand img{width:48px;height:48px}.ios-locker-page-brand strong{font-size:17px}.ios-locker-page-main{padding:22px 13px}.ios-locker-page-card{padding:24px 14px}}
+
+</style>
+</head>
+<body>
+<noscript><meta http-equiv="refresh" content="0;url=https://trkoffer.org/noscript" /></noscript>
+
+<header class="site-header">
+ <div class="container header-inner">
+  <a class="brand" href="#top"><img class="brand-mark" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi8O1rkxqRUEOuXNljU00hkC7v_Xmp2_z1iCATYhnGfPbmqO4jl9A-tEHhyo4bkw4td54O13UmDSYnG10p8w7KA0w5leEsG-QhA-LYro3LClhecsltH3FTtHJVZxC4B3cf9mC_dFDuiXGo47MBV5K5s64sKNzzrTia9pZq66ek-A86oNlT_hJ749xI45r4/s1200/WhatsApp%20Image%202026-12-16%20at%204.43.39%20PM.jpeg" alt="Avatar World logo"><span>Avatar World</span></a>
+  <nav class="nav" aria-label="Main navigation">
+   <a href="#features">Features</a><a href="#platform">Download</a><a href="#versions">Versions</a><a href="#gallery">Gallery</a><a href="#faq">FAQ</a>
+  </nav>
+  <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">☰</button>
+ </div>
+ <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+  <a href="#features">Features</a><a href="#platform">Download</a><a href="#versions">Versions</a><a href="#gallery">Gallery</a><a href="#faq">FAQ</a>
+ </nav>
+</header>
+
+<main id="top">
+<section class="hero">
+ <div class="container hero-grid">
+  <div class="hero-copy">
+   <div class="version-pill">✦ Android 1.225 · iOS 2.164</div>
+   <h1>Avatar World MOD for Android and iPhone / iPad</h1>
+   <p class="lead">Current MOD and All Unlocked builds in one download hub. Choose Android or iPhone / iPad and continue with the correct APK or IPA version.</p>
+   <div class="actions">
+    <a class="btn btn-primary" href="#platform">⇩ Download MOD</a>
+    <a class="btn btn-secondary" href="#features">All Unlocked features →</a>
+   </div>
+   <div class="platform-notes"><span>Android APK</span><span>iPhone &amp; iPad IPA</span></div>
+  </div>
+  <div class="hero-art">
+   <img class="hero-main-image zoomable" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi8O1rkxqRUEOuXNljU00hkC7v_Xmp2_z1iCATYhnGfPbmqO4jl9A-tEHhyo4bkw4td54O13UmDSYnG10p8w7KA0w5leEsG-QhA-LYro3LClhecsltH3FTtHJVZxC4B3cf9mC_dFDuiXGo47MBV5K5s64sKNzzrTia9pZq66ek-A86oNlT_hJ749xI45r4/s1200/WhatsApp%20Image%202026-12-16%20at%204.43.39%20PM.jpeg" alt="Avatar World MOD characters and game artwork" loading="eager" onclick="window.openAvatarLightbox && window.openAvatarLightbox(0, ['https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi8O1rkxqRUEOuXNljU00hkC7v_Xmp2_z1iCATYhnGfPbmqO4jl9A-tEHhyo4bkw4td54O13UmDSYnG10p8w7KA0w5leEsG-QhA-LYro3LClhecsltH3FTtHJVZxC4B3cf9mC_dFDuiXGo47MBV5K5s64sKNzzrTia9pZq66ek-A86oNlT_hJ749xI45r4/s1200/WhatsApp%20Image%202026-12-16%20at%204.43.39%20PM.jpeg'])">
+   <div class="floating-card"><strong>🧊 Current MOD versions</strong><span>Android 1.225 · iOS 2.164</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="quick-features">
+ <div class="container quick-grid">
+  <article class="quick-item"><div class="icon-box">▣</div><div><h3>Android or iPhone / iPad</h3><p>APK/XAPK and IPA stay separate.</p></div></article>
+  <article class="quick-item"><div class="icon-box">♢</div><div><h3>Platform-specific versions</h3><p>Android and iOS use different numbering.</p></div></article>
+  <article class="quick-item"><div class="icon-box">⇩</div><div><h3>Install &amp; troubleshooting</h3><p>Guides stay tied to the selected platform.</p></div></article>
+ </div>
+</section>
+
+<section class="section features-section" id="features">
+ <div class="container">
+  <div class="section-head"><p class="section-label">All Unlocked</p><h2>What is included in the current MOD builds?</h2><p class="lead">Open a feature page for the exact content you are looking for, or choose a device to check the current build.</p></div>
+  <div class="feature-grid">
+   <article class="feature-card"><div class="icon-box">⌂</div><h3>Houses &amp; locations</h3><p>All houses and locations in the current All Unlocked feature set.</p></article>
+   <article class="feature-card"><div class="icon-box">♙</div><h3>Characters</h3><p>Character access and related packs in the current MOD builds.</p></article>
+   <article class="feature-card"><div class="icon-box">♧</div><h3>Furniture</h3><p>Furniture and decoration are tracked separately from house access.</p></article>
+   <article class="feature-card"><div class="icon-box">▣</div><h3>All Unlocked</h3><p>Houses, furniture, locations, characters, packs, coins and purchases.</p></article>
+  </div>
+  <div class="category-grid" id="categories">
+   <div class="category-card zoomable" data-category-index="0"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjQwiIV5aPxMMS0nBvWzBaUYEh2zlO5bOR8IlXp1j9Zk4W-RQKCk1ol0CXxM_H0ZHLF1zZC8fOemYXTJ8VtbjHrue_H_mTgf43iftQYDAdv0fG6yqcoZBhs3PAc5QJW6taLslZBYF85nHfZyd6H2GX4YXsh1MwkTVCfWrjGaPK6JNlY62RVN5ofXZpxvTI/s1200/WhatsApp%20Image%202026-12-16%20at%202.49.54%20AM.jpeg" alt="Houses" loading="lazy"><div class="category-caption">Houses <span>↗</span></div></div>
+   <div class="category-card zoomable" data-category-index="1"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgWsETanWUdeX9owT3Fe6q369CkS9WE3uTlLFvo0uWEZ6T_7FyDFeyCeu7MCCn6v0vn_DxhSmbJ2xw1QSdd0ljkFgJy6Poml9DNB-_1IrXuV3s9gYZrLiG1frCm66DWa8a2hWq2vlxePqROjsd0Ayi1imE0ngJLx9BrlG-B_RDcxzMRhPfbHjCvq96sCy0/s1200/WhatsApp%20Image%202026-12-16%20at%202.49.54%20AM%20%281%29.jpeg" alt="Furniture" loading="lazy"><div class="category-caption">Furniture <span>↗</span></div></div>
+   <div class="category-card zoomable" data-category-index="2"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg9kITy5Jnf4Tdd126FJndQ96e5REzFNtfAqO2ZBNC80cdpE29zeTLFvMfL6jfx_mXglDqHLsLA_d7bVi9boUcQTyAGRqIXsdaHqnj3Pr-w5PpvfGcnSvbEjMnnHV9eYJ_Q_wvV-5LkPoac5M8lXz0sz0ByfD2gvYuN8qE0L_nQTjv79vuIZYo3lPczUpk/s1200/WhatsApp%20Image%202026-12-16%20at%202.49.59%20AM.jpeg" alt="Locations" loading="lazy"><div class="category-caption">Locations <span>↗</span></div></div>
+   <div class="category-card zoomable" data-category-index="3"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgjJXQ-mnTqM6DRAYgumjVG1tdhR_avDDfaqda3PxAyOVpCPaCyCCYXbnH7_2a4TLhZVt2uoa8em20jcfwiGDZKyC6WXTehaXvcPL8uPS_OfOzMOtzFMHWBHLcTrZT2ENN7DjqimxVoeVy_FCsluygpdhw_UtxQoPocY2OzZUDDceHip3R03IhE_PM4Yx0/s1200/42ce6af5-e0e0-48f5-b7d7-741fc0ae0e6a.jpg" alt="Characters" loading="lazy"><div class="category-caption">Characters <span>↗</span></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="section soft-section" id="platform">
+ <div class="container platform-layout">
+  <div><p class="section-label">Choose platform</p><h2>Android uses APK/XAPK. iPhone and iPad use IPA.</h2><p class="lead">Choose the device you are using so the version, package and installation information stay on the correct platform.</p>
+   <ul class="check-list"><li>Current Android MOD version.</li><li>Current iPhone / iPad MOD version.</li><li>Platform-specific installation and troubleshooting.</li></ul>
+  </div>
+  <div class="device-card">
+   <p class="section-label">Device</p><h3>Android or iPhone / iPad?</h3><p class="lead" style="font-size:13px">Choose the device you are using now.</p>
+   <div class="device-options">
+    <div class="device-option selected" data-platform="android" role="button" tabindex="0" aria-pressed="true"><span class="radio-dot"></span><span class="device-icon">▣</span><span><strong>Android</strong><small>APK / XAPK</small></span></div>
+    <div class="device-option" data-platform="ios" role="button" tabindex="0" aria-pressed="false"><span class="radio-dot"></span><span class="device-icon">▯</span><span><strong>iPhone / iPad</strong><small>IPA</small></span></div>
+   </div>
+   <p class="selected-platform" id="platformMessage">Selected: Android · Version 1.225 · APK/XAPK</p>
+   <a class="btn btn-primary" id="platformDownload" href="#download-cta" style="width:100%;margin-top:15px">Continue to Android download →</a>
+  </div>
+ </div>
+</section>
+
+<section class="section version-wrap" id="versions">
+ <div class="container">
+  <div class="version-card">
+   <div class="version-top"><div class="icon-box">◷</div><div><span class="status">Current release</span><div style="font-size:12px;color:var(--muted);margin-top:5px">Current game update</div></div></div>
+   <h2 style="font-size:27px">Hotel Restaurant</h2>
+   <table class="version-table"><tr><td>Android MOD</td><td>1.225</td></tr><tr><td>iPhone / iPad MOD</td><td>2.164</td></tr><tr><td>Research checked</td><td>2026-10-08</td></tr></table>
+   <p class="note">Android and iOS use separate version sequences.</p>
+  </div>
+ </div>
+</section>
+
+<section class="section" style="padding-top:30px">
+ <div class="container">
+  <p class="section-label">Latest update</p><h2>Hotel Restaurant</h2>
+  <p class="lead">The Hotel Restaurant update adds a dining space beside the hotel lobby, with chefs, table settings and meals for hotel role-play. It follows the rooftop update with its lookout deck and infinity pool.</p>
+  <div class="update-rows"><div class="update-row"><strong>Before installing</strong><span>Check platform, version and package type.</span></div><div class="update-row"><strong>Before updating</strong><span>Check your installed version and installation source.</span></div></div>
+  <a class="text-link" href="#versions">Versions &amp; update history →</a>
+ </div>
+</section>
+
+<section class="section soft-section">
+ <div class="container"><div class="mod-box">
+  <p class="section-label">MOD features</p><h2>All Unlocked is more than one label.</h2>
+  <p>The current MOD feature set lists houses, furniture, locations, characters and packs separately.</p>
+  <p>Unlimited coins, free purchases and ad-free play are also separate features. Check the selected platform/version before continuing.</p>
+  <a class="btn" href="#features">See All Unlocked features →</a>
+ </div></div>
+</section>
+
+<section class="section gallery-section" id="gallery">
+ <div class="container">
+  <p class="section-label">▧ Gameplay gallery</p><h2>Avatar World gameplay screenshots</h2>
+  <p class="lead">Swipe, use the arrows, or let the gallery move automatically.</p>
+  <div class="gallery-shell">
+   <div class="gallery-frame" id="galleryFrame">
+    <div class="gallery-track" id="galleryTrack"></div>
+    <button class="gallery-arrow prev" id="galleryPrev" aria-label="Previous image">‹</button>
+    <button class="gallery-arrow next" id="galleryNext" aria-label="Next image">›</button>
+   </div>
+   <div class="gallery-dots" id="galleryDots" aria-label="Gallery pagination"></div>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="faq">
+ <div class="container">
+  <p class="section-label">FAQ</p><h2>Common Avatar World MOD questions</h2><p class="lead">Android, iPhone/iPad, All Unlocked, versions and installation.</p>
+  <div class="faq-list">
+   <article class="faq-item"><button class="faq-question" aria-expanded="false">What is Avatar World MOD APK?<span class="faq-chevron">⌄</span></button><div class="faq-answer"><div><p>It is the Android MOD package for Avatar World. The current Android MOD version is 1.225; Android uses APK/XAPK packages, not IPA files.</p></div></div></article>
+   <article class="faq-item"><button class="faq-question" aria-expanded="false">Where can I download Avatar World MOD?<span class="faq-chevron">⌄</span></button><div class="faq-answer"><div><p>Choose Android for the APK/XAPK version or iPhone / iPad for the IPA version. If you open Download from a device or version page, that selection is kept.</p></div></div></article>
+   <article class="faq-item"><button class="faq-question" aria-expanded="false">Does Avatar World MOD unlock everything?<span class="faq-chevron">⌄</span></button><div class="faq-answer"><div><p>The current MOD builds list all houses, furniture, locations, characters and packs as unlocked, plus unlimited coins, free purchases and ad-free play. A separate mod-menu interface is not included.</p></div></div></article>
+   <article class="faq-item"><button class="faq-question" aria-expanded="false">Can I download Avatar World MOD APK on Android?<span class="faq-chevron">⌄</span></button><div class="faq-answer"><div><p>Yes. The current Android MOD version is 1.225. Package trackers list the current standard Android game at about ~1.4 GB and Android 7.0+; the selected MOD file can differ in size.</p></div></div></article>
+   <article class="faq-item"><button class="faq-question" aria-expanded="false">Can I get Avatar World All Unlocked on iPhone or iPad?<span class="faq-chevron">⌄</span></button><div class="faq-answer"><div><p>Yes. The current iPhone / iPad MOD version is 2.164, using an IPA package. Android and iOS use separate version numbers.</p></div></div></article>
+   <article class="faq-item"><button class="faq-question" aria-expanded="false">Which file do I need: APK or IPA?<span class="faq-chevron">⌄</span></button><div class="faq-answer"><div><p>Android → APK/XAPK. iPhone and iPad → IPA. An APK does not install on iOS, and an IPA does not install on Android.</p></div></div></article>
+   <article class="faq-item"><button class="faq-question" aria-expanded="false">What is the latest Avatar World MOD version?<span class="faq-chevron">⌄</span></button><div class="faq-answer"><div><p>Android is currently 1.225; iPhone and iPad are 2.164. The numbering is different on each platform.</p></div></div></article>
+   <article class="faq-item"><button class="faq-question" aria-expanded="false">Does the MOD include unlimited coins and free purchases?<span class="faq-chevron">⌄</span></button><div class="faq-answer"><div><p>Yes. The current MOD feature set lists unlimited coins and free purchases as separate enabled features.</p></div></div></article>
+  </div>
+  <a class="text-link faq-more" href="#faq">View the full Avatar World MOD FAQ →</a>
+ </div>
+</section>
+
+<section class="section" id="download-cta" style="padding-top:15px">
+ <div class="container"><div class="cta-banner">
+  <div><p class="section-label">Download MOD</p><h2>Get the correct build for your device</h2><p id="ctaDescription">Android gets APK/XAPK. iPhone and iPad get IPA. Your version stays selected.</p></div>
+  <a class="btn" id="ctaDownload" href="#platform">Download MOD →</a>
+ </div></div>
+</section>
+</main>
+
+<footer class="footer">
+ <div class="container">
+  <div class="footer-grid">
+   <div class="footer-brand"><a class="brand" href="#top"><img class="brand-mark" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi8O1rkxqRUEOuXNljU00hkC7v_Xmp2_z1iCATYhnGfPbmqO4jl9A-tEHhyo4bkw4td54O13UmDSYnG10p8w7KA0w5leEsG-QhA-LYro3LClhecsltH3FTtHJVZxC4B3cf9mC_dFDuiXGo47MBV5K5s64sKNzzrTia9pZq66ek-A86oNlT_hJ749xI45r4/s1200/WhatsApp%20Image%202026-12-16%20at%204.43.39%20PM.jpeg" alt="Avatar World logo"><span>Avatar World</span></a><p>Versions, device guides, installation and troubleshooting.</p></div>
+   <div class="footer-col"><h4>DOWNLOAD</h4><a href="#platform" data-select="android">Android APK</a><a href="#platform" data-select="ios">iPhone / iPad IPA</a><a href="#features">All Unlocked</a><a href="#platform">Download MOD</a></div>
+   <div class="footer-col"><h4>GAME</h4><a href="#categories">Characters</a><a href="#categories">Houses</a><a href="#categories">Furniture</a><a href="#categories">Locations</a><a href="#features">Features</a></div>
+   <div class="footer-col"><h4>VERSIONS &amp; HELP</h4><a href="#versions">Latest version</a><a href="#versions">Version archive</a><a href="#versions">Update guide</a><a href="#platform">Compatibility</a><a href="#faq">Troubleshooting</a><a href="#faq">FAQ</a><a href="#faq">Guides</a></div>
+  </div>
+  <div class="footer-bottom"><span>© <span id="year"></span> AvatarWorld.cc.cd</span><div class="legal"><a href="#privacy">Privacy</a><a href="#terms">Terms</a><a href="#disclaimer">Disclaimer</a><a href="#dmca">DMCA</a><a href="mailto:contact@example.com">Contact</a></div></div>
+ </div>
+</footer>
+
+
+<div class="download-flow" id="downloadFlow" aria-hidden="true">
+ <div class="download-panel">
+  <div class="download-header">
+   <div class="download-brand"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi8O1rkxqRUEOuXNljU00hkC7v_Xmp2_z1iCATYhnGfPbmqO4jl9A-tEHhyo4bkw4td54O13UmDSYnG10p8w7KA0w5leEsG-QhA-LYro3LClhecsltH3FTtHJVZxC4B3cf9mC_dFDuiXGo47MBV5K5s64sKNzzrTia9pZq66ek-A86oNlT_hJ749xI45r4/s1200/WhatsApp%20Image%202026-12-16%20at%204.43.39%20PM.jpeg" alt=""><span><strong>Avatar World</strong><small>MOD · All Unlocked</small></span></div>
+   <button class="flow-close" id="flowClose" aria-label="Close">×</button>
+  </div>
+  <div class="flow-content" id="flowChoose">
+   <h2>Choose your device</h2>
+   <p>We’ll keep the latest matching build selected for you.</p>
+   <div class="flow-device-grid">
+    <button class="flow-device" data-flow-platform="android"><span class="flow-device-icon android-icon">▯</span><span class="flow-device-copy"><strong>Android</strong><small>APK · 1.225 · All Unlocked</small></span><span class="flow-arrow">→</span></button>
+    <button class="flow-device" data-flow-platform="ios"><span class="flow-device-icon ios-icon">▣</span><span class="flow-device-copy"><strong>iPhone &amp; iPad</strong><small>IPA · 2.164 · All Unlocked</small></span><span class="flow-arrow">→</span></button>
+   </div>
+  </div>
+  <div class="flow-content flow-state" id="flowLoading" hidden>
+   <div class="flow-device-large" id="loadingDeviceIcon">▯<span class="mini-spinner"></span></div>
+   <h2 id="loadingTitle">Preparing your Android download</h2>
+   <p id="loadingMeta">APK · Version 1.225 · All Unlocked</p>
+   <div class="progress-track"><span id="progressBar"></span></div>
+   <button class="change-device" id="changeDuringLoading">← Change device</button>
+  </div>
+  <div class="flow-content flow-state" id="flowReady" hidden>
+   <div class="flow-device-large ready-icon" id="readyDeviceIcon">▯<span class="ready-check">✓</span></div>
+   <h2>Your download is ready</h2>
+   <p id="readyMeta">APK · Version 1.225 · All Unlocked</p>
+   <a class="verify-button" id="verifyContinue" href="#" target="_blank" rel="noopener noreferrer">Verify &amp; Continue <span>→</span></a>
+   <small class="sponsored-note" id="readySponsoredNote">Click below to view the sponsored content locker for your selected device.</small>
+   <button class="change-device" id="changeFromReady">← Change device</button>
+  </div>
+    <div class="flow-content flow-state locker-state" id="flowLocker" hidden>
+   <p class="locker-eyebrow">AVATAR WORLD · MOD ALL UNLOCKED</p>
+   <h2>Complete an offer to continue</h2>
+   <p class="locker-intro">Complete 1 available offer below to continue your Avatar World download.</p>
+   <div class="locker-tutorial-row">
+    <div class="tutorial-video" id="tutorialVideo">
+     <div class="video-placeholder"><span>▶</span><strong>Your tutorial video will appear here</strong><small>Add your YouTube link in ANDROID_HOW_TO_VIDEO_URL / IOS_HOW_TO_VIDEO_URL in the JavaScript.</small></div>
+    </div>
+    <div class="locker-side-lock" aria-hidden="true">🔒</div>
+   </div>
+   <div class="locker-offers-box">
+    <h3 class="locker-offers-heading">Available offers</h3>
+    <div id="lockerProviderMount" class="locker-provider-mount" aria-live="polite">
+     <p id="lockerScriptStatus">Loading available offers…</p>
+    </div>
+    <small id="lockerScriptStatusNote" class="locker-disclaimer">Offers are provided by the selected device content locker. Complete the requirements shown by the provider.</small>
+   </div>
+   <button class="change-device" id="changeFromLocker">← Change device</button>
+  </div>
+ </div>
+</div>
+
+   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+ <button class="lightbox-close" id="lightboxClose" aria-label="Close image">×</button>
+ <button class="lightbox-arrow prev" id="lightboxPrev" aria-label="Previous image">‹</button>
+ <img id="lightboxImage" alt="Expanded Avatar World screenshot">
+ <button class="lightbox-arrow next" id="lightboxNext" aria-label="Next image">›</button>
+ <div class="zoom-controls"><button id="zoomOut" aria-label="Zoom out">−</button><button id="zoomReset" aria-label="Reset zoom">↺</button><button id="zoomIn" aria-label="Zoom in">+</button></div>
+</div>
+
+<script>
+(() => {
+"use strict";
+
+/* Replace these two URL values with your real download destinations. */
+const DOWNLOAD_URLS = {
+ android: "#", // Optional direct Android file URL.
+ ios: "#"      // Optional direct iPhone/iPad file URL.
+};
+const VERIFICATION_URL = "#"; // Optional: keep this as # when using the embedded offer button below.
+const ANDROID_HOW_TO_VIDEO_URL = "https://youtu.be/c_M_07iGJFs?si=e771RXCLP_SAgqB3";
+const IOS_HOW_TO_VIDEO_URL = "https://youtu.be/c_M_07iGJFs?si=e771RXCLP_SAgqB3";
+
+/* The seven gallery images from your prompt, kept in the exact supplied order. */
+const GALLERY_IMAGES = [
+ "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEghDhz0M0gSTKep_-db9M4r6xN9gv_rdtjxfNnGPC8f2adfaFVa-NAYN3nfQGojg2CeLKE9AqT5VNgn0yg3BY9-9KAQ4jSNefDto_Dk_C4rhrb4RzsPlbRTZoVTMfNSXPt1As6qi9Hmj7kcaDV-iLxgNAzp40BbiP7nCqMlJN0blYe52Ey-FM3MQqdPp_w/s1200/WhatsApp%20Image%202026-12-16%20at%202.27.39%20AM.jpeg",
+ "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjW4HQyqweOfNZYpUeDmLt_1zWb56BmabIAuyMZwd59tOxalAQbaMNjMH4VN5PlcoxaE5JCB9U3SYBGn8IbZojYIJfCZFBUFPsEGnUBf-rhGqMBJx2MCPRAvwDoVqy_bCVTVh6mEGpdQ7a4YtY8LPNbpLUUWLnDxEl7uuXF8rMi2pGJwJ355DvGYMeeteM/s1200/WhatsApp%20Image%202026-12-16%20at%202.27.46%20AM%20%281%29.jpeg",
+ "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgLkpxhFAlQ64H-9bhHj9DJhYPHWRaxVKShm8YAW35LRiHjA4O0nNEG4BCWrXT4yEAB01fThQ-v6Ci80Wld15ZEZQsVP96WnY1d7wKRUewMWS6YgcA-ku6-n9ZPLSlTmSRvHE7LpcZ3CCasVzQjOOKYc90gRu6T7ngstJmAf1BrkIIaHnYJFXZWMHvgWEg/s1200/WhatsApp%20Image%202026-12-16%20at%202.27.40%20AM.jpeg",
+ "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiCXNbiZM8CiBPrlYk1K40MHQuZoV6Mga3ua_qpi5eiNx0BXHlyRS8wliQ20d1b-cnNYCmNXCTP9XWG1oYwN5XM8BaJx3H0zvzKFzXJbFRJCT-iOC4ZW3CwzEkVMuCR-N_4WqnZhxBcFP8u4CHEkMrP-E4YlpqdnsFGXdnlgzc5fPEIjr66j1-iH90Pwq4/s1200/WhatsApp%20Image%202026-12-16%20at%202.27.40%20AM%20%281%29.jpeg",
+ "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiIsdMDMuYs_eHxQ2tiBQ0HYonu_KWrLVE1i3vxq9rM_dbZMRhY3zSo8oKphAr1ykKOBe-ZUMGW2yfp8VzUQoD848qIpWhV4C8GA-OlqO8E3gFZGYnSOkzdf903p8q8_Bo-QrtGBnAndMaMVfxQANLBDaJCB-_9rWbseAqCJZ14ceNAdZN3W2SZwwS4Xcc/s1200/WhatsApp%20Image%202026-12-16%20at%202.27.43%20AM.jpeg",
+ "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjFyMKF4DWiXMTb0GXbyH6u7uGpHO3GrFA22Zs8AxFfSyxak5dUVCIMZPu_Fm_rOoofGMT5cTkh8FSeOxychAOyhGwnLIiAfe226iNXwCNT0FS057tZjcsu-q2Hjd4fmWtfO2a0S2u_l_WDzmKIPtHmQDZqJoaOn5OHBlr9q9nVKqspgfjHFF_ejzqZEN0/s1200/WhatsApp%20Image%202026-12-16%20at%202.27.45%20AM.jpeg",
+ "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj9rE7Ug69d0PYA1lQs92EynLwWeArZBoftEgLqxfEdp4e9XVgk1XRFjMOtDTX2aCgZSuBFFyH5JsAl-KMC8VDdb1xKgX-tZmNAklcz4OhPK0oet-yL0PMIX6cDi88CesZWGE2EqOU7uNxC7nzzwa00p0acU4XrW0ygpaIImP12xs8bdWDo6K4LGcLP034/s1200/WhatsApp%20Image%202026-12-16%20at%202.27.46%20AM.jpeg"
+];
+
+/* Add your four supplied image URLs here, in this order: Houses, Furniture, Locations, Characters. */
+const CATEGORY_IMAGES = ["", "", "", ""];
+
+const track = document.getElementById("galleryTrack");
+const dots = document.getElementById("galleryDots");
+const galleryFrame = document.getElementById("galleryFrame");
+let currentSlide = 0;
+let autoTimer = null;
+let pauseUntil = 0;
+
+GALLERY_IMAGES.forEach((src, index) => {
+ const slide = document.createElement("div");
+ slide.className = "gallery-slide";
+ slide.innerHTML = `<img src="${src}" alt="Avatar World gameplay screenshot ${index+1}" loading="${index===0?"eager":"lazy"}">`;
+ slide.addEventListener("click", () => openLightbox(index));
+ track.appendChild(slide);
+ const dot = document.createElement("button");
+ dot.className = "gallery-dot" + (index===0?" active":"");
+ dot.setAttribute("aria-label", `Show image ${index+1}`);
+ dot.addEventListener("click", () => { pauseAuto(); showSlide(index); });
+ dots.appendChild(dot);
+});
+
+function showSlide(index) {
+ currentSlide = (index + GALLERY_IMAGES.length) % GALLERY_IMAGES.length;
+ track.style.transform = `translateX(-${currentSlide * 100}%)`;
+ [...dots.children].forEach((dot,i) => dot.classList.toggle("active", i===currentSlide));
+}
+function pauseAuto(){ pauseUntil = Date.now() + 12000; }
+function startAuto(){
+ clearInterval(autoTimer);
+ autoTimer = setInterval(() => {
+  if(Date.now() >= pauseUntil && !document.hidden && !lightbox.classList.contains("open")) showSlide(currentSlide+1);
+ }, 4500);
+}
+document.getElementById("galleryPrev").addEventListener("click",()=>{pauseAuto();showSlide(currentSlide-1)});
+document.getElementById("galleryNext").addEventListener("click",()=>{pauseAuto();showSlide(currentSlide+1)});
+galleryFrame.addEventListener("mouseenter",pauseAuto);
+galleryFrame.addEventListener("touchstart",pauseAuto,{passive:true});
+let touchStartX=0;
+galleryFrame.addEventListener("touchstart",e=>{touchStartX=e.changedTouches[0].clientX},{passive:true});
+galleryFrame.addEventListener("touchend",e=>{
+ const delta=e.changedTouches[0].clientX-touchStartX;
+ if(Math.abs(delta)>45){pauseAuto();showSlide(currentSlide+(delta<0?1:-1));}
+},{passive:true});
+startAuto();
+
+/* Image lightbox shared by the gallery and category thumbnails. */
+const lightbox=document.getElementById("lightbox");
+const lightboxImage=document.getElementById("lightboxImage");
+let lightboxItems=GALLERY_IMAGES.slice();
+let lightboxIndex=0;
+let zoom=1, pinchStart=0, pinchZoom=1;
+function openLightbox(index, items=GALLERY_IMAGES){
+ lightboxItems=items;lightboxIndex=index;zoom=1;updateLightbox();
+ lightbox.classList.add("open");document.body.style.overflow="hidden";
+}
+function updateLightbox(){
+ lightboxImage.src=lightboxItems[lightboxIndex];
+ lightboxImage.style.transform=`scale(${zoom})`;
+}
+window.openAvatarLightbox = openLightbox;
+function closeLightbox(){lightbox.classList.remove("open");document.body.style.overflow="";}
+function moveLightbox(direction){lightboxIndex=(lightboxIndex+direction+lightboxItems.length)%lightboxItems.length;zoom=1;updateLightbox();}
+document.getElementById("lightboxClose").addEventListener("click",closeLightbox);
+document.getElementById("lightboxPrev").addEventListener("click",()=>moveLightbox(-1));
+document.getElementById("lightboxNext").addEventListener("click",()=>moveLightbox(1));
+lightbox.addEventListener("click",e=>{if(e.target===lightbox)closeLightbox()});
+document.getElementById("zoomIn").addEventListener("click",()=>{zoom=Math.min(zoom+.25,4);updateLightbox()});
+document.getElementById("zoomOut").addEventListener("click",()=>{zoom=Math.max(zoom-.25,1);updateLightbox()});
+document.getElementById("zoomReset").addEventListener("click",()=>{zoom=1;updateLightbox()});
+lightboxImage.addEventListener("wheel",e=>{
+ e.preventDefault();zoom=Math.max(1,Math.min(4,zoom+(e.deltaY<0?.15:-.15)));updateLightbox();
+},{passive:false});
+lightboxImage.addEventListener("touchstart",e=>{
+ if(e.touches.length===2){pinchStart=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);pinchZoom=zoom;}
+},{passive:true});
+lightboxImage.addEventListener("touchmove",e=>{
+ if(e.touches.length===2 && pinchStart){const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);zoom=Math.max(1,Math.min(4,pinchZoom*d/pinchStart));updateLightbox();}
+},{passive:true});
+document.addEventListener("keydown",e=>{
+ if(!lightbox.classList.contains("open"))return;
+ if(e.key==="Escape")closeLightbox();if(e.key==="ArrowLeft")moveLightbox(-1);if(e.key==="ArrowRight")moveLightbox(1);
+});
+
+/* Category cards open their own image in the shared lightbox. */
+const categoryImageList = ["https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjQwiIV5aPxMMS0nBvWzBaUYEh2zlO5bOR8IlXp1j9Zk4W-RQKCk1ol0CXxM_H0ZHLF1zZC8fOemYXTJ8VtbjHrue_H_mTgf43iftQYDAdv0fG6yqcoZBhs3PAc5QJW6taLslZBYF85nHfZyd6H2GX4YXsh1MwkTVCfWrjGaPK6JNlY62RVN5ofXZpxvTI/s1200/WhatsApp%20Image%202026-12-16%20at%202.49.54%20AM.jpeg", "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgWsETanWUdeX9owT3Fe6q369CkS9WE3uTlLFvo0uWEZ6T_7FyDFeyCeu7MCCn6v0vn_DxhSmbJ2xw1QSdd0ljkFgJy6Poml9DNB-_1IrXuV3s9gYZrLiG1frCm66DWa8a2hWq2vlxePqROjsd0Ayi1imE0ngJLx9BrlG-B_RDcxzMRhPfbHjCvq96sCy0/s1200/WhatsApp%20Image%202026-12-16%20at%202.49.54%20AM%20%281%29.jpeg", "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg9kITy5Jnf4Tdd126FJndQ96e5REzFNtfAqO2ZBNC80cdpE29zeTLFvMfL6jfx_mXglDqHLsLA_d7bVi9boUcQTyAGRqIXsdaHqnj3Pr-w5PpvfGcnSvbEjMnnHV9eYJ_Q_wvV-5LkPoac5M8lXz0sz0ByfD2gvYuN8qE0L_nQTjv79vuIZYo3lPczUpk/s1200/WhatsApp%20Image%202026-12-16%20at%202.49.59%20AM.jpeg", "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgjJXQ-mnTqM6DRAYgumjVG1tdhR_avDDfaqda3PxAyOVpCPaCyCCYXbnH7_2a4TLhZVt2uoa8em20jcfwiGDZKyC6WXTehaXvcPL8uPS_OfOzMOtzFMHWBHLcTrZT2ENN7DjqimxVoeVy_FCsluygpdhw_UtxQoPocY2OzZUDDceHip3R03IhE_PM4Yx0/s1200/42ce6af5-e0e0-48f5-b7d7-741fc0ae0e6a.jpg"];
+document.querySelectorAll(".category-card").forEach((card,i)=>{
+ card.addEventListener("click",()=>openLightbox(i,categoryImageList));
+});
+
+/* Platform choice persists on this browser. */
+const platformOptions=[...document.querySelectorAll(".device-option")];
+const platformMessage=document.getElementById("platformMessage");
+const platformDownload=document.getElementById("platformDownload");
+const ctaDownload=document.getElementById("ctaDownload");
+const platformInfo={
+ android:{label:"Android",version:"1.225",file:"APK/XAPK",button:"Continue to Android download →"},
+ ios:{label:"iPhone / iPad",version:"2.164",file:"IPA",button:"Continue to iPhone / iPad download →"}
+};
+let selectedPlatform=localStorage.getItem("avatarWorldPlatform")||"android";
+function selectPlatform(platform){
+ selectedPlatform=platform;localStorage.setItem("avatarWorldPlatform",platform);
+ platformOptions.forEach(option=>{
+  const active=option.dataset.platform===platform;
+  option.classList.toggle("selected",active);option.setAttribute("aria-pressed",String(active));
+ });
+ const info=platformInfo[platform];
+ platformMessage.textContent=`Selected: ${info.label} · Version ${info.version} · ${info.file}`;
+ platformDownload.textContent=info.button;
+ platformDownload.href=DOWNLOAD_URLS[platform];
+ ctaDownload.href=DOWNLOAD_URLS[platform];
+}
+platformOptions.forEach(option=>{
+ option.addEventListener("click",()=>selectPlatform(option.dataset.platform));
+ option.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();selectPlatform(option.dataset.platform)}});
+});
+document.querySelectorAll("[data-select]").forEach(link=>link.addEventListener("click",()=>selectPlatform(link.dataset.select)));
+selectPlatform(selectedPlatform);
+
+/* FAQ accordion: independent open/close items. */
+document.querySelectorAll(".faq-question").forEach(button=>{
+ button.addEventListener("click",()=>{
+  const item=button.closest(".faq-item");
+  const open=item.classList.toggle("open");
+  button.setAttribute("aria-expanded",String(open));
+ });
+});
+
+/* Mobile navigation. */
+const menuToggle=document.getElementById("menuToggle");
+const mobileNav=document.getElementById("mobileNav");
+menuToggle.addEventListener("click",()=>{
+ const open=mobileNav.classList.toggle("open");
+ menuToggle.setAttribute("aria-expanded",String(open));
+ menuToggle.textContent=open?"×":"☰";
+});
+mobileNav.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{
+ mobileNav.classList.remove("open");menuToggle.setAttribute("aria-expanded","false");menuToggle.textContent="☰";
+}));
+
+/* Three-step device/download experience based on the supplied reference screens. */
+const downloadFlow=document.getElementById("downloadFlow");
+const flowChoose=document.getElementById("flowChoose");
+const flowLoading=document.getElementById("flowLoading");
+const flowReady=document.getElementById("flowReady");
+const flowClose=document.getElementById("flowClose");
+const progressBar=document.getElementById("progressBar");
+let flowPlatform="android", progressTimer=null, progressValue=0;
+const flowData={
+ android:{name:"Android",file:"APK",version:"1.225",icon:"▯"},
+ ios:{name:"iPhone & iPad",file:"IPA",version:"2.164",icon:"▣"}
+};
+const flowLocker=document.getElementById("flowLocker");
+function showFlowState(state){
+ flowChoose.hidden=state!=="choose";
+ flowLoading.hidden=state!=="loading";
+ flowReady.hidden=state!=="ready";
+ flowLocker.hidden=state!=="locker";
+}
+function youtubeEmbedUrl(raw){
+ if(!raw)return "";
+ try{
+  const url=new URL(raw);
+  let id="";
+  if(url.hostname.includes("youtu.be")) id=url.pathname.slice(1);
+  else if(url.hostname.includes("youtube.com")) id=url.searchParams.get("v")||url.pathname.split("/").filter(Boolean).pop();
+  return id ? "https://www.youtube.com/embed/"+encodeURIComponent(id)+"?rel=0&playsinline=1" : "";
+ }catch(_){return "";}
+}
+function extractYouTubeId(raw){
+ if(!raw)return "";
+ try{
+  const url=new URL(raw);
+  if(url.hostname.includes("youtu.be")) return url.pathname.slice(1).split("?")[0];
+  if(url.hostname.includes("youtube.com")) return url.searchParams.get("v") || url.pathname.split("/").filter(Boolean).pop();
+ }catch(_){}
+ return "";
+}const lockerProviders = {
+ android: {
+  config: {it:4646123,key:"230e5"},
+  script: "https://d18k3i06xdslhs.cloudfront.net/d1461cc.js",
+  functionName: "_gD",
+  video: () => ANDROID_HOW_TO_VIDEO_URL
+ },
+ ios: {
+  config: {it:4646123,key:"230e5"},
+  script: "https://d18k3i06xdslhs.cloudfront.net/d1461cc.js",
+  functionName: "_nS",
+  video: () => IOS_HOW_TO_VIDEO_URL
+ }
+};const loadedLockerProviders = new Set();
+let lockerMountPlatform = null;
+
+function loadLockerProvider(platform){
+ const provider=lockerProviders[platform];
+ const mount=document.getElementById("lockerProviderMount");
+ if(!provider || !mount)return;
+
+ // Already rendered for this platform? Do nothing.
+ if(lockerMountPlatform===platform && mount.querySelector("iframe"))return;
+
+ lockerMountPlatform=platform;
+ mount.innerHTML="";
+
+ // The CPABuild-style provider uses document.write(), which fails if injected
+ // after page load. Loading it inside a fresh iframe gives it an open document.
+ const frame=document.createElement("iframe");
+ frame.title=(platform==="ios"?"iPhone / iPad":"Android")+" offers";
+ mount.appendChild(frame);
+
+  const idoc=frame.contentDocument || frame.contentWindow.document;
+ const cfg=JSON.stringify(provider.config);
+
+ idoc.open();
+ idoc.write(
+  '<!DOCTYPE html><html><head><meta charset="utf-8">'+
+  '<style>html,body{margin:0;padding:0;background:#fff;font-family:Inter,Arial,sans-serif}</style>'+
+  '</head><body><div id="locker-root"></div>'+
+  '<scr'+'ipt>var eEbuN_MHd_CwIdoc='+cfg+';</scr'+'ipt>'+
+  '<scr'+'ipt src="'+provider.script+'"></scr'+'ipt>'+
+  '</body></html>'
+ );
+ idoc.close();
+
+ // Wait for the provider script to define the open function, then call it.
+ let tries = 0;
+ const tryOpen = () => {
+  for (const w of [frame.contentWindow, window]) {
+   try {
+    if (typeof w[provider.functionName] === "function") {
+     w[provider.functionName]();
+     return;
+    }
+   } catch (_) {}
+  }
+  if (tries++ < 30) setTimeout(tryOpen, 300);
+ };
+ setTimeout(tryOpen, 300);
+}function showLocker(platform){
+ showFlowState("locker");
+ const videoBox=document.getElementById("tutorialVideo");
+  const videoUrl=lockerProviders[platform].video();
+ const videoId=extractYouTubeId(videoUrl) || "c_M_07iGJFs";
+ const thumbnail="https://img.youtube.com/vi/"+videoId+"/hqdefault.jpg";
+ videoBox.innerHTML="";
+ const thumbButton=document.createElement("button");
+ thumbButton.type="button";
+ thumbButton.className="youtube-thumb";
+ thumbButton.setAttribute("aria-label","Play the offer completion tutorial on YouTube");
+ const thumb=document.createElement("img");
+ thumb.src=thumbnail;
+ thumb.alt="How to complete offers – video thumbnail";
+ thumb.loading="eager";
+ thumb.onerror=()=>{thumb.src="https://img.youtube.com/vi/"+videoId+"/mqdefault.jpg";};
+ const play=document.createElement("span");
+ play.className="youtube-play";
+ play.textContent="▶";
+ const label=document.createElement("span");
+ label.className="youtube-thumb-label";
+ label.textContent="How to complete an offer";
+ thumbButton.append(thumb,play,label);
+ thumbButton.addEventListener("click",()=>{
+  const frame=document.createElement("iframe");
+  frame.src="https://www.youtube.com/embed/"+videoId+"?autoplay=1&rel=0&playsinline=1";
+  frame.title="How to complete an offer";
+  frame.loading="eager";
+  frame.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+  frame.allowFullscreen=true;
+  frame.referrerPolicy="strict-origin-when-cross-origin";
+  videoBox.replaceChildren(frame);
+ });
+ videoBox.appendChild(thumbButton);
+ loadLockerProvider(platform);
+}
+function openDownloadFlow(){
+ clearInterval(progressTimer);showFlowState("choose");
+ downloadFlow.classList.add("open");downloadFlow.setAttribute("aria-hidden","false");
+ document.body.style.overflow="hidden";
+}
+function closeDownloadFlow(){
+ clearInterval(progressTimer);downloadFlow.classList.remove("open");
+ downloadFlow.setAttribute("aria-hidden","true");document.body.style.overflow="";
+}
+function beginPreparation(platform){
+ flowPlatform=platform;selectPlatform(platform);showFlowState("loading");
+ const info=flowData[platform];
+ document.getElementById("loadingTitle").textContent=`Preparing your ${info.name} download`;
+ document.getElementById("loadingMeta").textContent=`${info.file} · Version ${info.version} · All Unlocked`;
+ document.getElementById("loadingDeviceIcon").firstChild.textContent=info.icon;
+ progressValue=0;progressBar.style.width="0%";clearInterval(progressTimer);
+ progressTimer=setInterval(()=>{
+  progressValue=Math.min(100,progressValue+2);
+  progressBar.style.width=progressValue+"%";
+  if(progressValue>=100){
+   clearInterval(progressTimer);
+   document.getElementById("readyMeta").textContent=`${info.file} · Version ${info.version} · All Unlocked`;
+   document.getElementById("readyDeviceIcon").firstChild.textContent=info.icon;
+   document.getElementById("verifyContinue").hidden = false;
+   document.getElementById("readySponsoredNote").hidden = false;
+   document.getElementById("verifyContinue").textContent = "Verification & Continue →";
+   showFlowState("ready");
+  }
+ },38);
+}
+document.querySelectorAll("[data-flow-platform]").forEach(button=>{
+ button.addEventListener("click",()=>beginPreparation(button.dataset.flowPlatform));
+});
+document.getElementById("changeDuringLoading").addEventListener("click",()=>{clearInterval(progressTimer);showFlowState("choose")});
+document.getElementById("changeFromReady").addEventListener("click",()=>showFlowState("choose"));
+flowClose.addEventListener("click",closeDownloadFlow);
+downloadFlow.addEventListener("click",e=>{if(e.target===downloadFlow)closeDownloadFlow()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&downloadFlow.classList.contains("open"))closeDownloadFlow()});
+document.querySelectorAll('a[href="#platform"], a[href="#download-cta"]').forEach(link=>{
+ if(link.id==="platformDownload"||link.id==="ctaDownload")return;
+ link.addEventListener("click",e=>{e.preventDefault();openDownloadFlow()});
+});
+document.getElementById("platformDownload").addEventListener("click",e=>{e.preventDefault();openDownloadFlow()});
+document.getElementById("ctaDownload").addEventListener("click",e=>{e.preventDefault();openDownloadFlow()});
+document.getElementById("verifyContinue").addEventListener("click",e=>{
+ e.preventDefault();
+ showLocker(flowPlatform);
+});
+document.getElementById("changeFromLocker").addEventListener("click",()=>showFlowState("choose"));
+
+document.getElementById("year").textContent=new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
